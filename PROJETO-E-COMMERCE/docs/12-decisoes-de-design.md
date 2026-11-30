@@ -1,5 +1,7 @@
 # UtiliStore UX/UI — Entrega 12: Documentação das decisões de design
 
+> **Atualização 30/11/2026:** a API mudou (cadastro real com CPF, senha 8+ com letras e números, biografia, rotas de endereços removidas). O que mudou está em [13-atualizacao-api-30-11-2026.md](13-atualizacao-api-30-11-2026.md).
+
 14/11/2026 · Gabriel Luis Barbosa Souza
 
 Este documento responde, tela por tela, às 10 perguntas do briefing. As respostas citam as personas (Entrega 02), as jornadas (03), a arquitetura (04), os fluxos (05), o Design System (06), a acessibilidade (10) e a usabilidade (11).
@@ -61,13 +63,13 @@ Documento editável: https://claude.ai/artifact/8cinYXcgbr5jT7ET5H6QZC
 
 | | Resposta |
 |---|---|
-| P1 | Cadastro curto, só com o que o banco guarda: nome, e-mail, telefone e senha. O CPF do formulário original saiu porque não existe no banco |
+| P1 | Cadastro curto, só com o que o banco guarda: nome, CPF, e-mail, telefone e senha. Data de nascimento fica de fora porque a API não guarda |
 | P2 | Formulário longo no celular (Mariana); medo de errar (José) |
 | P3 | Campos na ordem em que a pessoa pensa em si mesma (nome → contato → senha); resumo de erros no topo, detalhe em cada campo |
-| P4 | Aviso amarelo "Cadastro em demonstração": a API não tem rota de cadastro, e o protótipo não pode fingir que tem |
-| P5 | Preencher → Criar conta → mensagem de boas-vindas → Ir para a loja |
+| P4 | Selo azul da rota real (`POST /api/clientes`) e nota explicando por que o CPF é pedido |
+| P5 | Preencher → Criar conta ("Criando conta…") → "Cadastro realizado com sucesso!" → Ir para o login |
 | P6 | Telefone digitado com ou sem máscara; e-mail já cadastrado |
-| P7 | Regras mostradas antes ("Mínimo de 6 caracteres"); confirmação de senha com aviso verde quando coincide; e-mail duplicado oferece entrar ou recuperar a senha |
+| P7 | Regras mostradas antes ("Mínimo de 8 caracteres, com letras e números"); máscara e validação do CPF; confirmação de senha com aviso verde quando coincide; duplicidade de e-mail, CPF ou telefone aparece no próprio campo, com o texto da API |
 | P8 | Trilha "Início › Criar conta" e link "Já tem conta? Entrar" |
 | P9 | Uma coluna no celular, campos na largura toda, 16px (o iOS não dá zoom) |
 | P10 | `aria-invalid` e `aria-describedby` em cada campo; `autocomplete` para nome, e-mail, telefone e nova senha |
@@ -122,7 +124,7 @@ Documento editável: https://claude.ai/artifact/8cinYXcgbr5jT7ET5H6QZC
 | | Resposta |
 |---|---|
 | P1 | Quatro etapas curtas (Identificação, Entrega, Pagamento, Revisão) em vez de um formulário enorme |
-| P2 | "Vai pedir tudo de novo?" — os dados vêm da conta (`/api/auth/me`) e os endereços salvos (`/api/enderecos`) |
+| P2 | "Vai pedir tudo de novo?" — os dados vêm da conta (`/api/auth/me`); os endereços salvos são demonstração, porque a API não tem mais rota de endereços |
 | P3 | Indicador de etapas no topo; etapa atual no centro; resumo do pedido sempre à direita |
 | P4 | Header simplificado (sem menu e sem busca) para a pessoa não se distrair; cadeado "Compra segura"; "Confirmar pedido" é o único botão laranja |
 | P5 | Continuar etapa por etapa → Revisão com "Alterar" em cada bloco → Confirmar pedido |
@@ -152,12 +154,12 @@ Documento editável: https://claude.ai/artifact/8cinYXcgbr5jT7ET5H6QZC
 | | Resposta |
 |---|---|
 | P1 | Uma tela com menu lateral para o que é da pessoa, separada da vitrine (o painel original misturava os dois) |
-| P2 | Atualizar dados, trocar senha, gerenciar endereços, excluir conta — as quatro rotas que o backend já tem |
+| P2 | Atualizar dados (com biografia de até 200 caracteres), trocar senha e excluir conta — as rotas reais; endereços ficam como demonstração |
 | P3 | Menu à esquerda; conteúdo da seção à direita; exclusão de conta por último, com borda vermelha |
 | P4 | Selos azuis indicando a rota real de cada seção; zona de perigo em vermelho |
 | P5 | Escolher a seção → editar → Salvar (com "Salvando…" e aviso) |
 | P6 | Excluir a conta por engano; senha atual esquecida |
-| P7 | Excluir exige senha num modal que avisa que os endereços também somem (como faz o `ON DELETE CASCADE` do banco); erro "Senha atual incorreta." da API |
+| P7 | Excluir exige senha num modal que avisa que a ação não pode ser desfeita; erros "Senha atual incorreta." e "Senha incorreta." da API; nova senha com 8+ letras e números |
 | P8 | Trilha mostra a seção; menu com `aria-current` |
 | P9 | O menu vira abas roláveis no topo abaixo de 860px |
 | P10 | Modal com foco preso e Esc; campos com `autocomplete` de senha atual e nova |
@@ -305,7 +307,7 @@ Documento editável: https://claude.ai/artifact/8cinYXcgbr5jT7ET5H6QZC
 |---|---|---|
 | Entrada do site era o login | Loja aberta; login só ao finalizar | 01, 07 |
 | Login aceitava só e-mail na tela | "E-mail ou telefone" | 02 |
-| Cadastro mostrava sucesso sem gravar | Aviso de demonstração explícito | 03 |
+| Cadastro mostrava sucesso sem gravar | Cadastro real desde 30/11, com erros da API por campo | 03 |
 | CPF pedido e descartado | Campo removido | 03 |
 | Vitrine misturada com a conta | Loja e Minha conta separadas | 01, 09 |
 | Itens de menu sem tela | Todo item leva a uma tela | 09, painel |

@@ -23,7 +23,7 @@
 <div style="display:flex;flex-direction:column;gap:16px"><h1 class="h1">Entre na sua conta</h1><p class="muted" style="margin:0">Para finalizar compras e acompanhar seus pedidos.</p>
 <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
 <li style="display:flex;gap:10px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"></path></svg>Acompanhe seus pedidos</li><li style="display:flex;gap:10px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Salve seus endereços</li><li style="display:flex;gap:10px;align-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Compra mais rápida e segura</li></ul>
-<div class="us-alert us-alert--info" role="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><div><span class="us-alert__title">Para testar o protótipo</span>Use cliente@utilistore.com ou 62999999999 com a senha 123456 (o usuário de teste do repositório).</div></div></div>
+<div class="us-alert us-alert--info" role="note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><div><span class="us-alert__title">Para testar o protótipo</span>Use cliente@utilistore.com ou 62999999999 com a senha Teste1234 (o usuário de teste do repositório).</div></div></div>
 <div class="us-card" style="padding:28px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;gap:8px;align-items:center"><h2 class="h3">Login</h2><span class="us-badge us-badge--pago"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Integrado à API</span></div>
 <sc-if value="{{showErr}}" hint-placeholder-val="{{false}}"><div class="us-alert us-alert--error" role="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><div><span class="us-alert__title">{{errMsg}}</span>Confira os dados ou recupere sua senha.</div></div></sc-if>
@@ -68,7 +68,7 @@ renderVals(){ const s = this.state; const le = s.loginErr || '', se = s.senhaErr
   login: s.login || '', senha: s.senha || '', loading: !!s.loading, notLoading: !s.loading, ok: !!s.ok,
   showErr: !!s.err, errMsg: s.err || '',
   loginCls: le ? 'is-error' : '', loginInvalid: le ? 'true' : 'false', loginHelp: le || 'Use o e-mail ou o celular com DDD.', loginHelpCls: le ? 'us-help--error' : '',
-  senhaCls: se ? 'is-error' : '', senhaInvalid: se ? 'true' : 'false', senhaHelp: se || 'Mínimo de 6 caracteres.', senhaHelpCls: se ? 'us-help--error' : '',
+  senhaCls: se ? 'is-error' : '', senhaInvalid: se ? 'true' : 'false', senhaHelp: se || '', senhaHelpCls: se ? 'us-help--error' : '',
   pwType: s.pw ? 'text' : 'password', pwShown: s.pw ? 'true' : 'false', pwLabel: s.pw ? 'Ocultar senha' : 'Mostrar senha',
   togglePw: () => this.setState({pw: !s.pw}),
   onLogin: e => this.setState({login: e.target.value, loginErr: ''}), onSenha: e => this.setState({senha: e.target.value, senhaErr: ''}),
@@ -76,7 +76,7 @@ renderVals(){ const s = this.state; const le = s.loginErr || '', se = s.senhaErr
     if (!l) le2 = 'Informe seu e-mail ou telefone.'; if (!p) se2 = 'Informe sua senha.';
     if (le2 || se2) { this.setState({loginErr: le2, senhaErr: se2, err: '', ok: false}); return; }
     this.setState({loading: true, err: '', ok: false});
-    setTimeout(() => { const good = (l.toLowerCase() === 'cliente@utilistore.com' || l.replace(/\D/g,'') === '62999999999') && p === '123456';
+    setTimeout(() => { const good = (l.toLowerCase() === 'cliente@utilistore.com' || l.replace(/\D/g,'') === '62999999999') && p === 'Teste1234';
       this.setState(good ? {loading: false, ok: true} : {loading: false, err: 'Login ou senha inválidos'}); }, 900); },
   forgot: !!s.forgot, forgotSent: !!s.sent, forgotForm: !s.sent, fe: s.fe || '', feErr: s.feErr || '', feCls: s.feErr ? 'is-error' : '',
   openForgot: () => this.setState({forgot: true, sent: false, fe: '', feErr: ''}), escDlg: this.dlgKeys(() => this.setState({forgot: false})), closeForgot: () => this.setState({forgot: false}),

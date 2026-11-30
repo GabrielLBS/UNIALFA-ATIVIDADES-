@@ -1,5 +1,7 @@
 # UtiliStore UX/UI — Entrega 11: Avaliação de usabilidade (heurísticas de Nielsen)
 
+> **Atualização 30/11/2026:** a API mudou (cadastro real com CPF, senha 8+ com letras e números, biografia, rotas de endereços removidas). O que mudou está em [13-atualizacao-api-30-11-2026.md](13-atualizacao-api-30-11-2026.md).
+
 14/11/2026 · Gabriel Luis Barbosa Souza
 
 Documento editável: https://claude.ai/artifact/VrgNbX6MEuLW7rDfPT5WSC
@@ -75,7 +77,7 @@ Os três problemas de gravidade 3: o carrinho não é compartilhado entre as tel
 
 ### H5 — Prevenção de erros
 
-**O que funciona:** regras dos campos aparecem antes do erro ("Mínimo de 6 caracteres"); a quantidade não passa do estoque; botões de compra ficam desativados quando o produto está indisponível; confirmação antes de excluir produto, excluir conta, mudar status e cancelar pedido; etapa de Revisão antes de confirmar a compra.
+**O que funciona:** regras dos campos aparecem antes do erro ("Mínimo de 8 caracteres, com letras e números"); a quantidade não passa do estoque; botões de compra ficam desativados quando o produto está indisponível; confirmação antes de excluir produto, excluir conta, mudar status e cancelar pedido; etapa de Revisão antes de confirmar a compra.
 
 | # | Problema | Onde | Gravidade | Melhoria proposta |
 |---|---|---|---|---|

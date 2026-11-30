@@ -1,5 +1,7 @@
 # Diagnóstico técnico e funcional — UtiliStore (branch `api-login-integrada`)
 
+> **Atualização 30/11/2026:** a API mudou (cadastro real com CPF, senha 8+ com letras e números, biografia, rotas de endereços removidas). O que mudou está em [13-atualizacao-api-30-11-2026.md](13-atualizacao-api-30-11-2026.md).
+
 Repositório: https://github.com/NelmarBarrosMalko/utilistore/tree/api-login-integrada
 Data da análise: 14/11/2026 · Último commit analisado: `318f7d2` (11/11/2026)
 

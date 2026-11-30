@@ -1,5 +1,7 @@
 # UtiliStore UX/UI — Entrega 10: Análise de acessibilidade (WCAG 2.2)
 
+> **Atualização 30/11/2026:** a API mudou (cadastro real com CPF, senha 8+ com letras e números, biografia, rotas de endereços removidas). O que mudou está em [13-atualizacao-api-30-11-2026.md](13-atualizacao-api-30-11-2026.md).
+
 14/11/2026 · Gabriel Luis Barbosa Souza
 
 Objeto: o protótipo de alta fidelidade (Entrega 08) e suas versões responsivas (Entrega 09), em https://claude.ai/artifact/EChKbmJfKomznKJenp3kii. Referência: WCAG 2.2, nível AA.
@@ -115,7 +117,7 @@ Documento editável: https://claude.ai/artifact/PanzqYR2UT8ag1fWG3Sj28
 | 3.2.4 Identificação consistente | ✅ | "Adicionar ao carrinho" e os 5 status têm o mesmo nome e visual em todas as telas e nas duas áreas |
 | 3.2.6 Ajuda consistente | 🔧 | Rodapé com Atendimento na loja. **Corrigido:** o checkout, que tem cabeçalho próprio, ganhou o link "Precisa de ajuda?" no mesmo lugar em todas as etapas |
 | 3.3.1 Identificação de erro | ✅ | Campo com borda vermelha, `aria-invalid`, ícone e frase; resumo de erros no topo com `role="alert"` |
-| 3.3.2 Rótulos ou instruções | ✅ | Regras mostradas antes do erro ("Mínimo de 6 caracteres", "Use vírgula: 39,90") |
+| 3.3.2 Rótulos ou instruções | ✅ | Regras mostradas antes do erro ("Mínimo de 8 caracteres, com letras e números", "Use vírgula: 39,90") |
 | 3.3.3 Sugestão de erro | ✅ | Toda mensagem diz como corrigir ("Digite o celular com DDD…") |
 | 3.3.4 Prevenção de erros (financeiro/dados) | ✅ | Checkout com etapa de Revisão; excluir conta exige senha; exclusões e mudanças de status no painel pedem confirmação; aviso ao descartar formulário |
 | 3.3.7 Entrada redundante | ✅ | O checkout usa os dados da conta e os endereços salvos; nada é digitado duas vezes |

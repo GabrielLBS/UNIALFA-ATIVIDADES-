@@ -510,7 +510,7 @@
    "w": 640,
    "page": "loja",
    "fill": "blue",
-   "text": "Como usar o protótipo\n\nAbra qualquer tela em Play. Links do cabeçalho, menus e botões levam às outras telas.\n\nFluxo de compra: Página inicial → Produto → Carrinho → Checkout (4 etapas) → Pedido confirmado → Detalhes do pedido.\n\nLogin de teste (o mesmo usuário do repositório): cliente@utilistore.com ou 62999999999, senha 123456. Erre a senha para ver o erro da API.\n\nCada tela guarda o próprio estado: o contador do carrinho de uma tela não passa para a outra.\n\nEtiqueta laranja DEMONSTRAÇÃO = dado sem backend. Etiqueta azul = dado de rota real da API."
+   "text": "Como usar o protótipo\n\nAbra qualquer tela em Play. Links do cabeçalho, menus e botões levam às outras telas.\n\nFluxo de compra: Página inicial → Produto → Carrinho → Checkout (4 etapas) → Pedido confirmado → Detalhes do pedido.\n\nLogin de teste (o mesmo usuário do repositório): cliente@utilistore.com ou 62999999999, senha Teste1234. Erre a senha para ver o erro da API.\n\nCada tela guarda o próprio estado: o contador do carrinho de uma tela não passa para a outra.\n\nEtiqueta laranja DEMONSTRAÇÃO = dado sem backend. Etiqueta azul = dado de rota real da API."
   },
   "n-admin": {
    "x": -760,

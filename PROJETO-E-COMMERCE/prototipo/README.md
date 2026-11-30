@@ -21,7 +21,7 @@ Canvas interativo: https://claude.ai/artifact/EChKbmJfKomznKJenp3kii (abra uma t
 | 11 Detalhes do pedido | Linha do tempo de status |
 | 12 Categorias | Navegação para o catálogo |
 
-Usuário de teste (o mesmo do `seed.js` do repositório): `cliente@utilistore.com` ou `62999999999`, senha `123456`.
+Usuário de teste (o mesmo do `seed.js` do repositório): `cliente@utilistore.com` ou `62999999999`, senha `Teste1234`.
 
 ## Painel administrativo (todo em demonstração)
 

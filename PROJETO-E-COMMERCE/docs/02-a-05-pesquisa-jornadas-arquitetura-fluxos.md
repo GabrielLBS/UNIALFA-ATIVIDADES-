@@ -1,5 +1,7 @@
 # UtiliStore UX/UI — Entregas 02 a 05: Pesquisa, jornadas, arquitetura e fluxos
 
+> **Atualização 30/11/2026:** a API mudou (cadastro real com CPF, senha 8+ com letras e números, biografia, rotas de endereços removidas). O que mudou está em [13-atualizacao-api-30-11-2026.md](13-atualizacao-api-30-11-2026.md).
+
 14/11/2026 · Gabriel Luis Barbosa Souza
 
 Documento editável: https://claude.ai/artifact/F88Hu6jRo57qQD3somStP5
@@ -154,7 +156,7 @@ flowchart TD
 |---|---|---|---|---|
 | Página inicial | Vitrine: banner, categorias e produtos em destaque, ofertas | Público | Demo | — |
 | Login | Entrar com e-mail ou telefone + senha | Público | **Real** | `POST /api/auth/login` |
-| Cadastro | Criar conta (nome, e-mail, telefone, senha) | Público | Demo (endpoint inexistente) | Campos da tabela `clientes` |
+| Cadastro | Criar conta (nome, CPF, e-mail, telefone, senha) | Público | Real (desde 30/11) | `POST /api/clientes` |
 | Recuperar senha | Pedir link de redefinição | Público | Demo | — |
 | Catálogo | Grade com filtros, ordenação e preços | Público | Demo | — |
 | Categorias | Entrada por tipo de produto | Público | Demo | — |
@@ -164,7 +166,7 @@ flowchart TD
 | Checkout | Identificação, entrega, pagamento, revisão | Logado | Real (pendente) para identificação e endereço; Demo para pagamento | `GET /api/auth/me`, `/api/enderecos` |
 | Minha conta → Dados pessoais | Ver e editar nome, e-mail, telefone | Logado | Real (pendente) | `GET /api/auth/me`, `PUT /api/clientes/me` |
 | Minha conta → Segurança | Trocar senha; excluir conta com senha | Logado | Real (pendente) | `PUT /api/clientes/me/senha`, `DELETE /api/clientes/me` |
-| Minha conta → Endereços | Listar, criar, editar e excluir endereços | Logado | Real (pendente) | `/api/enderecos` |
+| Minha conta → Endereços | Listar, criar, editar e excluir endereços | Logado | Demo (rotas removidas em 30/11) | — |
 | Meus pedidos | Lista com filtro por status | Logado | Demo | Status do `dashboard.js` atual |
 | Detalhes do pedido | Itens, valor, data e linha do tempo de status | Logado | Demo | — |
 
@@ -211,7 +213,7 @@ flowchart TD
 
 Cada fluxo mostra ponto inicial, ações, decisões (losangos), validações, mensagens de erro, caminhos alternativos e resultado. Mensagens entre aspas marcadas como **API** são as que o backend devolve hoje; as demais são **propostas** para o protótipo.
 
-### Fluxo 1 — Cadastro de cliente (Demo)
+### Fluxo 1 — Cadastro de cliente (Demo — versão de 14/11; a versão atual, Real e com CPF, está na Atualização 30/11)
 
 ```mermaid
 flowchart TD

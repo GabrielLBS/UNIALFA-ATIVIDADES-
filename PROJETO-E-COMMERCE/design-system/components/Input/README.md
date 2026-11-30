@@ -15,7 +15,7 @@ Campo de texto com rótulo visível, texto de ajuda e mensagem de erro ligada po
 ## Regras
 - O rótulo nunca é substituído pelo placeholder; placeholder só dá exemplo de formato.
 - Validar ao sair do campo (blur) e ao enviar — não a cada tecla.
-- A mensagem de erro diz o que fazer: "A senha precisa ter pelo menos 6 caracteres", não "Senha inválida".
+- A mensagem de erro diz o que fazer: "Use ao menos 8 caracteres, com letras e números", não "Senha inválida". A regra segue a da API (`clienteService.js`).
 - Login: rótulo **"E-mail ou telefone"**, `type="text"` com `inputmode="email"` — a API aceita os dois.
 - Tamanhos máximos seguem o banco: nome 150, e-mail 150, telefone 20, apelido 60, CEP 9, número 10, complemento 80, cidade 80, UF 2 (`maxlength`).
 - Campo de senha tem botão mostrar/ocultar com `aria-pressed`.

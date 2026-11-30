@@ -1,5 +1,7 @@
 # UtiliStore UX/UI — Entrega 01: Análise do repositório
 
+> **Atualização 30/11/2026:** a API mudou (cadastro real com CPF, senha 8+ com letras e números, biografia, rotas de endereços removidas). O que mudou está em [13-atualizacao-api-30-11-2026.md](13-atualizacao-api-30-11-2026.md).
+
 14/11/2026 · Gabriel Luis Barbosa Souza
 
 Base analisada: branch `api-login-integrada` de https://github.com/NelmarBarrosMalko/utilistore (último commit `318f7d2`, 11/11/2026). A análise foi feita lendo todo o código; a API não foi executada.
