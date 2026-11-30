@@ -1,0 +1,1152 @@
+From 9e023b80aa5ac92d99cabcb736b333f009997a8c Mon Sep 17 00:00:00 2001
+From: Gabriel Luis Barbosa Souza <gabriel@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 17:27:37 -0300
+Subject: [PATCH] Aplica o projeto de UX nas telas de login e cadastro
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Login aceita e-mail ou telefone (como a API) e não exige mais 4+ caracteres
+- Cadastro: remove data de nascimento (campo inexistente travava o envio),
+  valida CPF pelos dígitos verificadores e mostra erros da API no campo certo
+- Remove seletor Usuário/Vendedor, 'Lembrar-me' e botão Google (sem função)
+- Acessibilidade: role=alert, aria-invalid/aria-describedby, foco visível,
+  modal com Esc e foco preso, contraste AA, link 'pular para o formulário'
+- Recuperar senha com mensagem neutra e rotulada como demonstração
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01G2d3GU1WxAvi1GatZnkT3D
+---
+ utilistore/cadastro.html  | 138 ++++++++++---------------------------
+ utilistore/index.html     | 131 ++++++++++++-----------------------
+ utilistore/js/cadastro.js | 100 +++++++++++++++++++--------
+ utilistore/js/login.js    | 113 +++++++++++++++++++------------
+ utilistore/js/utils.js    |  74 +++++++++++++++++---
+ utilistore/style.css      | 139 +++++++++++++++++++++++++++++++++++---
+ 6 files changed, 411 insertions(+), 284 deletions(-)
+
+diff --git a/utilistore/cadastro.html b/utilistore/cadastro.html
+index 43830bb..7168bff 100644
+--- a/utilistore/cadastro.html
++++ b/utilistore/cadastro.html
+@@ -20,165 +20,99 @@
+ </head>
+ <body class="page-register">
+ 
++  <a class="skip-link" href="#registerForm">Pular para o formulário de cadastro</a>
++
+   <!-- ===== Fundo decorativo ===== -->
+-  <div class="bg-shape shape-1"></div>
+-  <div class="bg-shape shape-2"></div>
++  <div class="bg-shape shape-1" aria-hidden="true"></div>
++  <div class="bg-shape shape-2" aria-hidden="true"></div>
+ 
+   <main class="auth-wrapper">
+     <!-- ===== Lado ilustrativo ===== -->
+-    <section class="auth-side">
++    <section class="auth-side" aria-label="Sobre a UtiliStore">
+       <div class="brand">
+-        <img src="./img/logo-utilistore.png" alt="Logo" class="logo">
++        <img src="./img/logo-utilistore.png" alt="UtiliStore" class="logo">
+       </div>
+       <h1>Crie sua conta</h1>
+       <p>
+-        Faça parte do nosso marketplace. Leva menos de um minuto
+-        para começar a comprar ou vender.
++        Leva menos de um minuto. Só pedimos o necessário para entregar e falar com você.
+       </p>
+       <ul class="lista-decorativa">
+-        <li>
+-            <i class="bx bx-badge-check"></i>
+-            Cadastro rápido e gratuito
+-        </li>
+-        <li>
+-            <i class="bx bx-badge-check"></i>
+-            Escolha o perfil ideal para você
+-        </li>
+-        <li>
+-            <i class="bx bx-badge-check"></i>
+-            Comece a usar na hora
+-        </li>
++        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Cadastro rápido e gratuito</li>
++        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Depois, entre com e-mail ou telefone</li>
++        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Senha protegida com criptografia</li>
+       </ul>
+     </section>
+ 
+     <!-- ===== Card do formulário de cadastro ===== -->
+-    <section class="auth-card">
++    <section class="auth-card" aria-labelledby="registerTitle">
+       <div class="auth-card-inner">
+-        <h2 class="auth-title">Criar conta</h2>
+-        <p class="auth-subtitle">Preencha os dados abaixo para se cadastrar</p>
+-        <p class="auth-subtitle" style="margin-top:-14px;font-size:.78rem;">Cadastro exclusivo para clientes. Vendedores pertencem a outro módulo.</p>
++        <h2 class="auth-title" id="registerTitle">Criar conta</h2>
++        <p class="auth-subtitle">Todos os campos são obrigatórios.</p>
++        <p class="auth-note"><i class="bx bx-info-circle" aria-hidden="true"></i> Cadastro exclusivo para clientes. O CPF é obrigatório e não pode se repetir entre contas.</p>
+ 
+-        <div id="alertBox" class="alert" hidden></div>
++        <div id="alertBox" class="alert" tabindex="-1" hidden></div>
+ 
+         <form id="registerForm" novalidate>
+-          <!-- Nome completo -->
+           <div class="field-group">
+             <label for="fullName" class="field-label">Nome completo</label>
+             <div class="input-with-icon">
+-              <span class="input-icon"></span>
+-              <i class="bx bxs-user"></i>
+-              <input
+-                type="text"
+-                id="fullName"
+-                name="fullName"
+-                placeholder="Digite seu nome completo"
+-                autocomplete="name"
+-              />
++              <i class="bx bxs-user" aria-hidden="true"></i>
++              <input id="fullName" type="text" name="nome" placeholder="Como está no seu documento" autocomplete="name" maxlength="150" aria-describedby="fullNameError" />
+             </div>
+             <span class="field-error" id="fullNameError"></span>
+           </div>
+-
+-          <!-- CPF -->
+           <div class="field-group">
+             <label for="regCpf" class="field-label">CPF</label>
+             <div class="input-with-icon">
+-              <i class="bx bx-id-card"></i>
+-              <input type="text" id="regCpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" />
++              <i class="bx bx-id-card" aria-hidden="true"></i>
++              <input id="regCpf" type="text" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" aria-describedby="regCpfHelp regCpfError" />
+             </div>
++            <span class="field-help" id="regCpfHelp">Só números ou no formato 000.000.000-00.</span>
+             <span class="field-error" id="regCpfError"></span>
+           </div>
+-
+-          <!-- E-mail -->
+           <div class="field-group">
+             <label for="regEmail" class="field-label">E-mail</label>
+             <div class="input-with-icon">
+-              <span class="input-icon"></span>
+-              <i class="bx bxs-user"></i>
+-              <input
+-                type="email"
+-                id="regEmail"
+-                name="email"
+-                placeholder="seuemail@exemplo.com"
+-                autocomplete="email"
+-              />
++              <i class="bx bx-envelope" aria-hidden="true"></i>
++              <input id="regEmail" type="email" name="email" placeholder="nome@exemplo.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" aria-describedby="regEmailHelp regEmailError" />
+             </div>
++            <span class="field-help" id="regEmailHelp">Usaremos para confirmações de pedido.</span>
+             <span class="field-error" id="regEmailError"></span>
+           </div>
+-
+-          <!-- Telefone -->
+           <div class="field-group">
+-            <label for="regPhone" class="field-label">Telefone</label>
++            <label for="regPhone" class="field-label">Telefone (celular com DDD)</label>
+             <div class="input-with-icon">
+-              <i class="bx bx-phone"></i>
+-              <input type="tel" id="regPhone" name="telefone" placeholder="(62) 99999-9999" inputmode="tel" autocomplete="tel" />
++              <i class="bx bx-phone" aria-hidden="true"></i>
++              <input id="regPhone" type="tel" name="telefone" placeholder="(62) 99999-9999" inputmode="tel" autocomplete="tel" aria-describedby="regPhoneHelp regPhoneError" />
+             </div>
++            <span class="field-help" id="regPhoneHelp">Também serve para entrar na sua conta.</span>
+             <span class="field-error" id="regPhoneError"></span>
+           </div>
+-
+-          <!-- Senha -->
+           <div class="field-group">
+             <label for="regPassword" class="field-label">Senha</label>
+             <div class="input-with-icon">
+-              <span class="input-icon"></span>
+-              <i class="bx bxs-lock-alt"></i>
+-              <input
+-                type="password"
+-                id="regPassword"
+-                name="password"
+-                placeholder="Crie uma senha"
+-                autocomplete="new-password"
+-              />
+-              <button type="button" class="toggle-password" data-target="regPassword" aria-label="Mostrar senha"></button>
++              <i class="bx bxs-lock-alt" aria-hidden="true"></i>
++              <input id="regPassword" type="password" name="senha" placeholder="Crie uma senha" autocomplete="new-password" aria-describedby="regPasswordHelp regPasswordError" />
++              <button type="button" class="toggle-password" data-target="regPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="bx bx-show" aria-hidden="true"></i></button>
+             </div>
++            <span class="field-help" id="regPasswordHelp">Mínimo de 8 caracteres, com letras e números.</span>
+             <span class="field-error" id="regPasswordError"></span>
+           </div>
+-
+-          <!-- Confirmar senha -->
+           <div class="field-group">
+             <label for="confirmPassword" class="field-label">Confirmar senha</label>
+             <div class="input-with-icon">
+-              <span class="input-icon"></span>
+-              <i class="bx bxs-lock-alt"></i>
+-              <input
+-                type="password"
+-                id="confirmPassword"
+-                name="confirmPassword"
+-                placeholder="Repita a senha"
+-                autocomplete="new-password"
+-              />
+-              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar senha"></button>
++              <i class="bx bxs-lock-alt" aria-hidden="true"></i>
++              <input id="confirmPassword" type="password" name="confirmarSenha" placeholder="Repita a senha" autocomplete="new-password" aria-describedby="confirmPasswordError" />
++              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="bx bx-show" aria-hidden="true"></i></button>
+             </div>
+             <span class="field-error" id="confirmPasswordError"></span>
+           </div>
+ 
+-          <!-- Tipo de cadastro -->
+-          <div class="field-group">
+-            <label class="field-label">Tipo de cadastro</label>
+-            <div class="access-type">
+-              <label class="access-option">
+-                <input type="radio" name="registerType" value="usuario" checked />
+-                <span class="access-btn">
+-                  <span class="access-icon"></span>
+-                  <i class="bx bx-user access-icon"></i>
+-                  Usuário
+-                </span>
+-              </label>
+-              <label class="access-option">
+-                <input type="radio" name="registerType" value="vendedor" disabled />
+-                <span class="access-btn">
+-                  <span class="access-icon"></span>
+-                  <i class="bx bx-store acess-icon"></i>
+-                  Vendedor
+-                </span>
+-              </label>
+-            </div>
+-          </div>
+-
+-          <button type="submit" class="btn-primary">Cadastrar</button>
++          <button type="submit" class="btn-primary">Criar conta</button>
+ 
+           <p class="register-hint">
+             Já tem uma conta?
+-            <button type="button" class="link-btn strong" id="backToLogin">Fazer login</button>
++            <a class="link-btn strong" href="index.html" id="backToLogin">Entrar</a>
+           </p>
+         </form>
+       </div>
+diff --git a/utilistore/index.html b/utilistore/index.html
+index 403204b..517b835 100644
+--- a/utilistore/index.html
++++ b/utilistore/index.html
+@@ -20,84 +20,53 @@
+ </head>
+ <body class="page-login">
+ 
++  <a class="skip-link" href="#loginForm">Pular para o formulário de login</a>
++
+   <!-- ===== Fundo decorativo ===== -->
+-  <div class="bg-shape shape-1"></div>
+-  <div class="bg-shape shape-2"></div>
++  <div class="bg-shape shape-1" aria-hidden="true"></div>
++  <div class="bg-shape shape-2" aria-hidden="true"></div>
+ 
+   <main class="auth-wrapper">
+     <!-- ===== Lado ilustrativo (aparece em telas maiores) ===== -->
+-    <section class="auth-side">
++    <section class="auth-side" aria-label="Sobre a UtiliStore">
+       <div class="brand">
+-        <img src="./img/logo-utilistore.png" alt="Logo" class="logo">
++        <img src="./img/logo-utilistore.png" alt="UtiliStore" class="logo">
+       </div>
+       <h1>Bem-vindo de volta!</h1>
+       <p>
+-        Compre, venda e gerencie tudo em um só lugar.
+-        Acesse sua conta e continue de onde parou.
++        Acesse sua conta para comprar e acompanhar seus pedidos.
+       </p>
+       <ul class="lista-decorativa">
+-          <li>
+-              <i class="bx bx-badge-check"></i>
+-              Compras rápidas e seguras
+-          </li>
+-
+-          <li>
+-              <i class="bx bx-badge-check"></i>
+-              Módulo exclusivo para clientes
+-          </li>
+-
+-          <li>
+-              <i class="bx bx-badge-check"></i>
+-              Suporte dedicado
+-          </li>
+-      </u>
++        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Entre com e-mail ou telefone</li>
++        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Senha protegida com criptografia</li>
++        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Módulo exclusivo para clientes</li>
++      </ul>
+     </section>
+ 
+     <!-- ===== Card do formulário de login ===== -->
+-    <section class="auth-card">
++    <section class="auth-card" aria-labelledby="loginTitle">
+       <div class="auth-card-inner">
+-        <h2 class="auth-title">Login UtiliStore</h2>
+-        <p class="auth-subtitle">Escolha como deseja entrar e informe seus dados</p>
++        <h2 class="auth-title" id="loginTitle">Entrar na UtiliStore</h2>
++        <p class="auth-subtitle">Use o e-mail ou o telefone que você cadastrou.</p>
+ 
+-        <!-- Alerta de mensagens (sucesso / erro) -->
+-        <div id="alertBox" class="alert" hidden></div>
++        <!-- Alerta de mensagens (sucesso / erro). O role é definido em utils.js -->
++        <div id="alertBox" class="alert" tabindex="-1" hidden></div>
+ 
+         <form id="loginForm" novalidate>
+-          <!-- Tipo de acesso -->
+-          <div class="field-group">
+-            <label class="field-label">Tipo de acesso</label>
+-            <div class="type-acess">
+-              <label class="access-option">
+-                <input type="radio" name="accessType" value="usuario" checked />
+-                <span class="access-btn">
+-                  <span class="access-icon"></span>
+-                  <i class="bx bx-user access-icon"></i>
+-                  Usuário
+-                </span>
+-              </label>
+-              <label class="access-option">
+-                <input type="radio" name="accessType" value="vendedor" disabled />
+-                <span class="access-btn">
+-                  <span class="access-icon"></span>
+-                  <i class="bx bx-store acess-icon"></i>
+-                  Vendedor
+-                </span>
+-              </label>
+-            </div>
+-          </div>
+-
+-          <!-- E-mail -->
++          <!-- E-mail ou telefone -->
+           <div class="field-group">
+-            <label for="email" class="field-label">E-mail</label>
++            <label for="email" class="field-label">E-mail ou telefone</label>
+             <div class="input-with-icon">
+-              <span class="input-icon"></span>
+-              <i class="bx bxs-user"></i>
++              <i class="bx bxs-user" aria-hidden="true"></i>
+               <input
+-                type="email"
++                type="text"
+                 id="email"
+-                name="email"
+-                placeholder="Digite seu e-mail"
+-                autocomplete="email"
++                name="login"
++                placeholder="nome@exemplo.com ou (62) 99999-9999"
++                autocomplete="username"
++                autocapitalize="none"
++                spellcheck="false"
++                aria-describedby="emailError"
+               />
+             </div>
+             <span class="field-error" id="emailError"></span>
+@@ -107,51 +76,33 @@
+           <div class="field-group">
+             <label for="password" class="field-label">Senha</label>
+             <div class="input-with-icon">
+-              <span class="input-icon"></span>
+-              <i class="bx bxs-lock-alt"></i>
++              <i class="bx bxs-lock-alt" aria-hidden="true"></i>
+               <input
+                 type="password"
+                 id="password"
+                 name="password"
+                 placeholder="Digite sua senha"
+                 autocomplete="current-password"
++                aria-describedby="passwordError"
+               />
+-              <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar senha">
+-                
++              <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar senha" aria-pressed="false">
++                <i class="bx bx-show" aria-hidden="true"></i>
+               </button>
+             </div>
+             <span class="field-error" id="passwordError"></span>
+           </div>
+ 
+           <div class="form-extra">
+-            <label class="checkbox-label">
+-              <input type="checkbox" id="remember" />
+-              Lembrar-me
+-            </label>
+-            <button type="button" class="link-btn" id="forgotPasswordBtn">
++            <button type="button" class="link-btn" id="forgotPasswordBtn" aria-haspopup="dialog">
+               Esqueci minha senha
+             </button>
+           </div>
+ 
+           <button type="submit" class="btn-primary">Entrar</button>
+ 
+-
+-          <!--OU ENTRE COM-->
+-          <div class="ou">
+-                <span></span>
+-                OU
+-                <span></span>
+-            </div>
+-
+-          <!--Google-->
+-            <button class="google">
+-                <img src="./img/Google__G__logo.svg.webp" alt ="Google">
+-                Continuar com Google
+-            </button>
+-
+           <p class="register-hint">
+             Não tem uma conta?
+-            <button type="button" class="link-btn strong" id="goToRegister">Cadastre aqui</button>
++            <a class="link-btn strong" href="cadastro.html" id="goToRegister">Criar conta</a>
+           </p>
+         </form>
+       </div>
+@@ -160,30 +111,32 @@
+ 
+   <!-- ===== Modal: Esqueci minha senha ===== -->
+   <div class="modal-overlay" id="forgotModalOverlay" hidden>
+-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+-      <button type="button" class="modal-close" id="closeForgotModal" aria-label="Fechar">✕</button>
++    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle" aria-describedby="forgotModalText">
++      <button type="button" class="modal-close" id="closeForgotModal" aria-label="Fechar"><i class="bx bx-x" aria-hidden="true"></i></button>
+       <h3 id="forgotModalTitle">Recuperar senha</h3>
+-      <p class="modal-text">
+-        Informe seu e-mail cadastrado e enviaremos as instruções de recuperação de senha.
++      <p class="modal-text" id="forgotModalText">
++        Informe o e-mail da sua conta. Se ele estiver cadastrado, você receberá as instruções para criar uma nova senha.
+       </p>
++      <p class="modal-note"><i class="bx bx-info-circle" aria-hidden="true"></i> Demonstração: a API ainda não envia e-mails de recuperação.</p>
+ 
+-      <div id="forgotAlertBox" class="alert" hidden></div>
++      <div id="forgotAlertBox" class="alert" tabindex="-1" hidden></div>
+ 
+       <form id="forgotForm" novalidate>
+         <div class="field-group">
+           <label for="forgotEmail" class="field-label">E-mail</label>
+           <div class="input-with-icon">
+-            <span class="input-icon">✉️</span>
++            <i class="bx bx-envelope" aria-hidden="true"></i>
+             <input
+               type="email"
+               id="forgotEmail"
+-              placeholder="Digite seu e-mail"
++              placeholder="nome@exemplo.com"
+               autocomplete="email"
++              aria-describedby="forgotEmailError"
+             />
+           </div>
+           <span class="field-error" id="forgotEmailError"></span>
+         </div>
+-        <button type="submit" class="btn-primary">Enviar link de recuperação</button>
++        <button type="submit" class="btn-primary">Enviar instruções</button>
+       </form>
+     </div>
+   </div>
+diff --git a/utilistore/js/cadastro.js b/utilistore/js/cadastro.js
+index c46c5f5..b1a3840 100644
+--- a/utilistore/js/cadastro.js
++++ b/utilistore/js/cadastro.js
+@@ -1,4 +1,10 @@
+-/* Cadastro real de clientes: envia os dados para a API UtiliStore. */
++/* ===========================================================
++  CADASTRO.JS
++  Cadastro real de clientes: envia os dados para a API UtiliStore
++  (POST /api/clientes). As regras de validação são as mesmas da API
++  (api-clientes/src/services/clienteService.js), para que a pessoa
++  veja o erro antes de enviar. Depende de utils.js.
++   =========================================================== */
+ const API_URL = "http://localhost:3000";
+ 
+ function initRegisterPage() {
+@@ -9,7 +15,6 @@ function initRegisterPage() {
+     cpf: document.getElementById("regCpf"),
+     email: document.getElementById("regEmail"),
+     telefone: document.getElementById("regPhone"),
+-    dataNascimento: document.getElementById("birthDate"),
+     senha: document.getElementById("regPassword"),
+     confirmarSenha: document.getElementById("confirmPassword")
+   };
+@@ -18,49 +23,77 @@ function initRegisterPage() {
+     cpf: document.getElementById("regCpfError"),
+     email: document.getElementById("regEmailError"),
+     telefone: document.getElementById("regPhoneError"),
+-    dataNascimento: document.getElementById("birthDateError"),
+     senha: document.getElementById("regPasswordError"),
+     confirmarSenha: document.getElementById("confirmPasswordError")
+   };
++  const setError = (campo, mensagem) => setFieldError(errors[campo], mensagem, fields[campo]);
+ 
+   document.querySelectorAll(".toggle-password[data-target]").forEach((button) => {
+     button.addEventListener("click", () => togglePasswordVisibility(document.getElementById(button.dataset.target), button));
+   });
+ 
++  // Limpa o erro do campo assim que a pessoa volta a digitar
++  Object.keys(fields).forEach((campo) => {
++    fields[campo].addEventListener("input", () => setError(campo, ""));
++  });
++
++  // Máscaras: a pessoa pode digitar só números
+   fields.cpf.addEventListener("input", () => {
+-    let v = fields.cpf.value.replace(/\D/g, "").slice(0, 11);
++    let v = onlyDigits(fields.cpf.value).slice(0, 11);
+     v = v.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+     fields.cpf.value = v;
+   });
+   fields.telefone.addEventListener("input", () => {
+-    let v = fields.telefone.value.replace(/\D/g, "").slice(0, 11);
++    let v = onlyDigits(fields.telefone.value).slice(0, 11);
+     if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+     else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+     else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/, "($1) $2");
+     fields.telefone.value = v;
+   });
+ 
++  // Mensagem da API → campo certo. Ex.: "Este CPF já está cadastrado."
++  function campoDaMensagemDaApi(mensagem) {
++    const m = (mensagem || "").toLowerCase();
++    if (m.includes("cpf")) return "cpf";
++    if (m.includes("e-mail")) return "email";
++    if (m.includes("telefone")) return "telefone";
++    if (m.includes("senha")) return "senha";
++    if (m.includes("nome")) return "nome";
++    return null;
++  }
++
+   form.addEventListener("submit", async (event) => {
+     event.preventDefault();
+     hideAlert(alertBox);
+-    Object.values(errors).forEach((el) => setFieldError(el, ""));
+-    const dados = Object.fromEntries(Object.entries(fields).map(([key, input]) => [key, input.value.trim()]));
+-    let invalido = false;
+-    const erro = (campo, mensagem) => { setFieldError(errors[campo], mensagem); invalido = true; };
++    Object.keys(fields).forEach((campo) => setError(campo, ""));
++
++    const dados = {
++      nome: fields.nome.value.trim(),
++      cpf: fields.cpf.value.trim(),
++      email: fields.email.value.trim(),
++      telefone: fields.telefone.value.trim(),
++      senha: fields.senha.value.trim(),
++      confirmarSenha: fields.confirmarSenha.value.trim()
++    };
++    const invalidos = [];
++    const erro = (campo, mensagem) => { setError(campo, mensagem); invalidos.push(campo); };
+ 
+     if (dados.nome.length < 3) erro("nome", "Informe seu nome completo.");
+-    if (dados.cpf.replace(/\D/g, "").length !== 11) erro("cpf", "Informe um CPF com 11 números.");
+-    if (!isValidEmail(dados.email)) erro("email", "Digite um e-mail válido.");
+-    if (dados.telefone.replace(/\D/g, "").length < 10) erro("telefone", "Informe um telefone com DDD.");
+-    if (!dados.dataNascimento) erro("dataNascimento", "Informe sua data de nascimento.");
++    if (!isValidCpf(dados.cpf)) erro("cpf", "Informe um CPF válido, com 11 números.");
++    if (!isValidEmail(dados.email)) erro("email", "Digite um e-mail válido, como nome@exemplo.com.");
++    if (!isValidPhone(dados.telefone)) erro("telefone", "Digite o celular com DDD, como (62) 99999-9999.");
+     if (dados.senha.length < 8 || !/[A-Za-z]/.test(dados.senha) || !/\d/.test(dados.senha)) erro("senha", "Use ao menos 8 caracteres, com letras e números.");
+-    if (dados.confirmarSenha !== dados.senha) erro("confirmarSenha", "As senhas não coincidem.");
+-    if (invalido) { showAlert(alertBox, "Corrija os campos destacados para continuar.", "error"); return; }
++    if (!dados.confirmarSenha) erro("confirmarSenha", "Confirme sua senha.");
++    else if (dados.confirmarSenha !== dados.senha) erro("confirmarSenha", "As senhas não coincidem.");
++
++    if (invalidos.length) {
++      showAlert(alertBox, `Corrija ${invalidos.length === 1 ? "1 campo" : invalidos.length + " campos"} para continuar. As mensagens estão abaixo de cada campo.`, "error");
++      fields[invalidos[0]].focus();
++      return;
++    }
+ 
+-    // O tipo Vendedor continua visível, mas não altera o cadastro nesta etapa.
+     const botao = form.querySelector('button[type="submit"]');
+-    botao.disabled = true;
+-    botao.textContent = "Cadastrando...";
++    setButtonLoading(botao, true, "Criando conta…");
+     try {
+       const resposta = await fetch(`${API_URL}/api/clientes`, {
+         method: "POST",
+@@ -70,27 +103,34 @@ function initRegisterPage() {
+           cpf: dados.cpf,
+           email: dados.email,
+           telefone: dados.telefone,
+-          dataNascimento: dados.dataNascimento,
+           senha: dados.senha
+         })
+       });
+-      const resultado = await resposta.json();
+-      if (!resposta.ok) throw new Error(resultado.message || "Não foi possível realizar o cadastro.");
+-      showAlert(alertBox, "Cadastro realizado com sucesso! Você será direcionado ao login.", "success");
++      const resultado = await resposta.json().catch(() => ({}));
++
++      if (!resposta.ok) {
++        const mensagem = resultado.message || "Não foi possível realizar o cadastro.";
++        const campo = campoDaMensagemDaApi(mensagem);
++        if (campo) {
++          // Erro de um campo (duplicidade ou validação da API): mostra no próprio campo
++          setError(campo, mensagem);
++          showAlert(alertBox, "Revise o campo destacado para continuar.", "error");
++          fields[campo].focus();
++        } else {
++          showAlert(alertBox, mensagem, "error", true);
++        }
++        return;
++      }
++
++      showAlert(alertBox, "Cadastro realizado com sucesso! Abrindo o login para você entrar…", "success", true);
+       form.reset();
+       setTimeout(() => { window.location.href = "index.html"; }, 1600);
+     } catch (erroRequisicao) {
+-      const mensagem = erroRequisicao.message === "Failed to fetch"
+-        ? "Não foi possível conectar à API. Verifique se o servidor está iniciado."
+-        : erroRequisicao.message;
+-      showAlert(alertBox, mensagem, "error");
++      showAlert(alertBox, "Não foi possível conectar à API. Verifique sua conexão ou se o servidor está iniciado.", "error", true);
+     } finally {
+-      botao.disabled = false;
+-      botao.textContent = "Cadastrar";
++      setButtonLoading(botao, false);
+     }
+   });
+-
+-  document.getElementById("backToLogin").addEventListener("click", () => { window.location.href = "index.html"; });
+ }
+ 
+ document.addEventListener("DOMContentLoaded", initRegisterPage);
+diff --git a/utilistore/js/login.js b/utilistore/js/login.js
+index 102eb4a..60c2dc4 100644
+--- a/utilistore/js/login.js
++++ b/utilistore/js/login.js
+@@ -9,9 +9,9 @@ function initLoginPage() {
+   const loginForm = document.getElementById("loginForm");
+   const alertBox = document.getElementById("alertBox");
+ 
+-  const emailInput = document.getElementById("email");
++  const loginInput = document.getElementById("email");
+   const passwordInput = document.getElementById("password");
+-  const emailError = document.getElementById("emailError");
++  const loginError = document.getElementById("emailError");
+   const passwordError = document.getElementById("passwordError");
+ 
+   const togglePasswordBtn = document.getElementById("togglePassword");
+@@ -21,6 +21,11 @@ function initLoginPage() {
+     togglePasswordVisibility(passwordInput, togglePasswordBtn);
+   });
+ 
++  // Limpa o erro do campo assim que a pessoa volta a digitar
++  [[loginInput, loginError], [passwordInput, passwordError]].forEach(([input, error]) => {
++    input.addEventListener("input", () => setFieldError(error, "", input));
++  });
++
+   // URL base da API. Ajuste aqui se a API rodar em outro endereço/porta.
+   const API_BASE_URL = "http://localhost:3000";
+ 
+@@ -28,55 +33,57 @@ function initLoginPage() {
+   loginForm.addEventListener("submit", async (event) => {
+     event.preventDefault();
+     hideAlert(alertBox);
+-    setFieldError(emailError, "");
+-    setFieldError(passwordError, "");
++    setFieldError(loginError, "", loginInput);
++    setFieldError(passwordError, "", passwordInput);
+ 
+-    const email = emailInput.value.trim();
++    const login = loginInput.value.trim();
+     const password = passwordInput.value.trim();
+ 
+-    let hasError = false;
+-
+-    if (!email) {
+-      setFieldError(emailError, "Informe seu e-mail.");
+-      hasError = true;
+-    } else if (!isValidEmail(email)) {
+-      setFieldError(emailError, "Digite um e-mail válido.");
+-      hasError = true;
++    // A API aceita e-mail ou telefone (com ou sem máscara) no campo "login".
++    // A regra de tamanho da senha é do cadastro; aqui a API só confere a senha.
++    const pareceEmail = login.includes("@");
++    let firstInvalid = null;
++
++    if (!login) {
++      setFieldError(loginError, "Informe seu e-mail ou telefone.", loginInput);
++      firstInvalid = loginInput;
++    } else if (pareceEmail ? !isValidEmail(login) : !isValidPhone(login)) {
++      setFieldError(loginError, "Digite um e-mail válido (nome@exemplo.com) ou um telefone com DDD.", loginInput);
++      firstInvalid = loginInput;
+     }
+ 
+     if (!password) {
+-      setFieldError(passwordError, "Informe sua senha.");
+-      hasError = true;
+-    } else if (password.length < 4) {
+-      setFieldError(passwordError, "A senha deve ter ao menos 4 caracteres.");
+-      hasError = true;
++      setFieldError(passwordError, "Informe sua senha.", passwordInput);
++      firstInvalid = firstInvalid || passwordInput;
+     }
+ 
+-    if (hasError) {
+-      showAlert(alertBox, "Corrija os campos destacados para continuar.", "error");
++    if (firstInvalid) {
++      firstInvalid.focus();
+       return;
+     }
+ 
+     // Evita múltiplos cliques enquanto a API responde
+-    const submitButton = loginForm.querySelector(".btn-primary");
+-    submitButton.disabled = true;
++    const submitButton = loginForm.querySelector('button[type="submit"]');
++    setButtonLoading(submitButton, true, "Entrando…");
+ 
+     try {
+       const resposta = await fetch(`${API_BASE_URL}/api/auth/login`, {
+         method: "POST",
+         headers: { "Content-Type": "application/json" },
+-        body: JSON.stringify({ login: email, senha: password }),
++        body: JSON.stringify({ login, senha: password }),
+       });
+ 
+-      const dados = await resposta.json();
++      const dados = await resposta.json().catch(() => ({}));
+ 
+       if (!resposta.ok) {
+         // A API já devolve uma mensagem adequada para 400/401/500
+         showAlert(
+           alertBox,
+           dados.message || "Não foi possível entrar. Tente novamente.",
+-          "error"
++          "error",
++          true
+         );
++        passwordInput.value = "";
+         return;
+       }
+ 
+@@ -84,34 +91,25 @@ function initLoginPage() {
+       localStorage.setItem("utilistoreToken", dados.token);
+       localStorage.setItem("utilistoreCliente", JSON.stringify(dados.cliente));
+ 
+-      showAlert(
+-        alertBox,
+-        `Login realizado com sucesso! Bem-vindo(a), ${dados.cliente.nome}.`,
+-        "success"
+-      );
++      showAlert(alertBox, `Tudo certo, ${dados.cliente.nome}! Abrindo sua conta…`, "success");
+       loginForm.reset();
+ 
+       setTimeout(() => {
+         window.location.href = "dashboard.html";
+-      }, 1000);
++      }, 800);
+     } catch (erro) {
+       // Falha de rede, API fora do ar, CORS bloqueado, etc.
+       showAlert(
+         alertBox,
+         "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
+-        "error"
++        "error",
++        true
+       );
+     } finally {
+-      submitButton.disabled = false;
++      setButtonLoading(submitButton, false);
+     }
+   });
+ 
+-  // Redireciona para a página de cadastro
+-  const goToRegisterBtn = document.getElementById("goToRegister");
+-  goToRegisterBtn.addEventListener("click", () => {
+-    window.location.href = "cadastro.html";
+-  });
+-
+   /* --------- Modal: Esqueci minha senha --------- */
+   const forgotBtn = document.getElementById("forgotPasswordBtn");
+   const forgotModalOverlay = document.getElementById("forgotModalOverlay");
+@@ -123,13 +121,15 @@ function initLoginPage() {
+ 
+   function openForgotModal() {
+     forgotModalOverlay.hidden = false;
++    forgotEmailInput.focus();
+   }
+ 
+   function closeForgotModal() {
+     forgotModalOverlay.hidden = true;
+     forgotForm.reset();
+-    setFieldError(forgotEmailError, "");
++    setFieldError(forgotEmailError, "", forgotEmailInput);
+     hideAlert(forgotAlertBox);
++    forgotBtn.focus(); // devolve o foco para quem abriu o modal
+   }
+ 
+   forgotBtn.addEventListener("click", openForgotModal);
+@@ -142,28 +142,51 @@ function initLoginPage() {
+     }
+   });
+ 
++  // Esc fecha; Tab fica preso dentro do modal enquanto ele está aberto
++  forgotModalOverlay.addEventListener("keydown", (event) => {
++    if (event.key === "Escape") {
++      closeForgotModal();
++      return;
++    }
++    if (event.key !== "Tab") return;
++    const focaveis = Array.from(
++      forgotModalOverlay.querySelectorAll("button, input, [href], [tabindex]:not([tabindex='-1'])")
++    ).filter((el) => !el.disabled && el.offsetParent !== null);
++    const primeiro = focaveis[0];
++    const ultimo = focaveis[focaveis.length - 1];
++    if (event.shiftKey && document.activeElement === primeiro) {
++      event.preventDefault();
++      ultimo.focus();
++    } else if (!event.shiftKey && document.activeElement === ultimo) {
++      event.preventDefault();
++      primeiro.focus();
++    }
++  });
++
+   // Envio do formulário de recuperação de senha
+   forgotForm.addEventListener("submit", (event) => {
+     event.preventDefault();
+     hideAlert(forgotAlertBox);
+-    setFieldError(forgotEmailError, "");
++    setFieldError(forgotEmailError, "", forgotEmailInput);
+ 
+     const email = forgotEmailInput.value.trim();
+ 
+     if (!email) {
+-      setFieldError(forgotEmailError, "Informe seu e-mail.");
++      setFieldError(forgotEmailError, "Informe seu e-mail.", forgotEmailInput);
++      forgotEmailInput.focus();
+       return;
+     }
+ 
+     if (!isValidEmail(email)) {
+-      setFieldError(forgotEmailError, "Digite um e-mail válido.");
++      setFieldError(forgotEmailError, "Digite um e-mail válido, como nome@exemplo.com.", forgotEmailInput);
++      forgotEmailInput.focus();
+       return;
+     }
+ 
+-    // Simulação de envio de e-mail de recuperação
++    // Simulação: a mensagem é neutra para não revelar se o e-mail tem conta
+     showAlert(
+       forgotAlertBox,
+-      `Um link de recuperação foi enviado (simulado) para ${email}.`,
++      "Se esse e-mail estiver cadastrado, você vai receber as instruções em alguns minutos. (Demonstração: nenhum e-mail é enviado.)",
+       "success"
+     );
+   });
+diff --git a/utilistore/js/utils.js b/utilistore/js/utils.js
+index 48dadf4..0d76701 100644
+--- a/utilistore/js/utils.js
++++ b/utilistore/js/utils.js
+@@ -4,37 +4,91 @@
+   cadastro, etc). Nenhuma lógica de página específica aqui.
+    =========================================================== */
+ 
+-// Exibe uma mensagem dentro de uma caixa de alerta (sucesso ou erro)
+-function showAlert(boxElement, message, type) {
++// Exibe uma mensagem dentro de uma caixa de alerta (sucesso ou erro).
++// Erro usa role="alert" (leitor de tela anuncia na hora); sucesso usa role="status".
++// Com focus = true, o foco vai para a caixa (útil quando o erro não é de um campo).
++function showAlert(boxElement, message, type, focus) {
++  if (!boxElement) return;
++  boxElement.setAttribute("role", type === "error" ? "alert" : "status");
+   boxElement.textContent = message;
+   boxElement.className = "alert " + type; // "success" ou "error"
+   boxElement.hidden = false;
++  if (focus) boxElement.focus();
+ }
+ 
+ // Esconde a caixa de alerta
+ function hideAlert(boxElement) {
++  if (!boxElement) return;
+   boxElement.hidden = true;
+   boxElement.textContent = "";
+ }
+ 
++// Mantém só os números de um texto (CPF, telefone)
++function onlyDigits(value) {
++  return String(value || "").replace(/\D/g, "");
++}
++
+ // Valida um formato simples de e-mail
+ function isValidEmail(email) {
+   const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+   return regex.test(email);
+ }
+ 
+-// Mostra uma mensagem de erro abaixo de um campo específico
+-function setFieldError(errorElement, message) {
+-  errorElement.textContent = message || "";
++// Telefone com DDD: 10 ou 11 números (mesma regra da API)
++function isValidPhone(phone) {
++  const digits = onlyDigits(phone);
++  return digits.length === 10 || digits.length === 11;
++}
++
++// CPF com dígitos verificadores (mesma regra da API em clienteService.js)
++function isValidCpf(cpf) {
++  const c = onlyDigits(cpf);
++  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
++  let soma = 0;
++  for (let i = 0; i < 9; i++) soma += Number(c[i]) * (10 - i);
++  let digito = (soma * 10) % 11;
++  if (digito === 10) digito = 0;
++  if (digito !== Number(c[9])) return false;
++  soma = 0;
++  for (let i = 0; i < 10; i++) soma += Number(c[i]) * (11 - i);
++  digito = (soma * 10) % 11;
++  if (digito === 10) digito = 0;
++  return digito === Number(c[10]);
++}
++
++// Mostra uma mensagem de erro abaixo de um campo específico.
++// Se o campo for informado, marca aria-invalid e destaca a borda.
++function setFieldError(errorElement, message, inputElement) {
++  if (errorElement) errorElement.textContent = message || "";
++  if (inputElement) {
++    if (message) inputElement.setAttribute("aria-invalid", "true");
++    else inputElement.removeAttribute("aria-invalid");
++    const box = inputElement.closest(".input-with-icon");
++    if (box) box.classList.toggle("is-invalid", !!message);
++  }
+ }
+ 
+ // Alterna a visibilidade de um campo de senha (mostrar/esconder)
+ function togglePasswordVisibility(inputElement, buttonElement) {
++  if (!inputElement || !buttonElement) return;
+   const isHidden = inputElement.type === "password";
+   inputElement.type = isHidden ? "text" : "password";
+-  buttonElement.textContent = isHidden ? "🙈" : "👁️";
+-  buttonElement.setAttribute(
+-    "aria-label",
+-    isHidden ? "Esconder senha" : "Mostrar senha"
+-  );
++  buttonElement.innerHTML = isHidden
++    ? '<i class="bx bx-hide" aria-hidden="true"></i>'
++    : '<i class="bx bx-show" aria-hidden="true"></i>';
++  buttonElement.setAttribute("aria-label", isHidden ? "Esconder senha" : "Mostrar senha");
++  buttonElement.setAttribute("aria-pressed", isHidden ? "true" : "false");
++}
++
++// Estado de carregamento de um botão (evita duplo envio e avisa o leitor de tela)
++function setButtonLoading(button, loading, loadingText) {
++  if (!button) return;
++  if (loading) {
++    button.dataset.label = button.textContent;
++    button.textContent = loadingText;
++  } else if (button.dataset.label) {
++    button.textContent = button.dataset.label;
++  }
++  button.disabled = loading;
++  button.setAttribute("aria-busy", loading ? "true" : "false");
+ }
+diff --git a/utilistore/style.css b/utilistore/style.css
+index b6c1225..efbb43a 100644
+--- a/utilistore/style.css
++++ b/utilistore/style.css
+@@ -5,8 +5,11 @@
+   --branco-solido: #ffffff;
+   --cinza-texto: #5b6178;
+   --cinza-claro: #eef0f7;
+-  --vermelho: #e5484d;
+-  --verde: #1fa971;
++  /* Cores de estado com contraste AA (4,5:1 ou mais) sobre branco e sobre os fundos dos alertas */
++  --vermelho: #c62828;
++  --verde: #15803d;
++  --placeholder: #5b6178;
++  --foco: #1c3080;
+   --sombra: 0 20px 45px rgba(17, 32, 88, 0.25);
+   --radius-lg: 22px;
+   --radius-md: 14px;
+@@ -168,15 +171,20 @@ body {
+ }
+ 
+ .alert.success {
+-  background: rgba(31, 169, 113, 0.12);
++  background: #eaf6ee;
+   color: var(--verde);
+-  border: 1px solid rgba(31, 169, 113, 0.3);
++  border: 1px solid rgba(21, 128, 61, 0.35);
+ }
+ 
+ .alert.error {
+-  background: rgba(229, 72, 77, 0.1);
++  background: #fdecec;
+   color: var(--vermelho);
+-  border: 1px solid rgba(229, 72, 77, 0.28);
++  border: 1px solid rgba(198, 40, 40, 0.35);
++}
++
++.alert:focus {
++  outline: 2px solid currentColor;
++  outline-offset: 2px;
+ }
+ 
+ @keyframes fadeIn {
+@@ -213,6 +221,19 @@ body {
+   border-color: var(--azul-claro);
+   background: var(--branco-solido);
+   box-shadow: 0 0 0 3px rgba(28, 48, 128, 0.12);
++  outline: 2px solid var(--foco);
++  outline-offset: 2px;
++}
++
++/* Campo com erro: borda vermelha (o texto do erro fica abaixo; cor nunca é o único sinal) */
++.input-with-icon.is-invalid {
++  border-color: var(--vermelho);
++  background: var(--branco-solido);
++}
++
++.input-with-icon > i {
++  font-size: 1.1rem;
++  color: var(--cinza-texto);
+ }
+ 
+ .input-icon {
+@@ -232,7 +253,7 @@ body {
+ }
+ 
+ .input-with-icon input::placeholder {
+-  color: #9aa0b4;
++  color: var(--placeholder);
+ }
+ 
+ .toggle-password {
+@@ -250,6 +271,28 @@ body {
+   opacity: 1;
+ }
+ 
++.toggle-password {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  min-width: 36px;
++  min-height: 36px;
++  color: var(--azul);
++  font-size: 1.15rem;
++}
++
++.field-help {
++  display: block;
++  font-size: 0.75rem;
++  color: var(--cinza-texto);
++  margin-top: 5px;
++}
++
++.field-error:empty {
++  min-height: 0;
++  margin-top: 0;
++}
++
+ .field-error {
+   display: block;
+   min-height: 16px;
+@@ -442,6 +485,74 @@ body {
+   transform: translateY(0);
+ }
+ 
++.btn-primary:disabled {
++  opacity: 0.75;
++  cursor: progress;
++  transform: none;
++}
++
++/* Foco visível em tudo que é clicável (WCAG 2.4.7) */
++.btn-primary:focus-visible,
++.link-btn:focus-visible,
++.toggle-password:focus-visible,
++.modal-close:focus-visible {
++  outline: 3px solid var(--foco);
++  outline-offset: 2px;
++}
++
++.btn-primary:focus-visible {
++  outline-color: #f59e0b;
++}
++
++a.link-btn {
++  text-decoration: underline;
++  text-underline-offset: 2px;
++}
++
++/* Link "pular para o formulário" (aparece ao navegar pelo teclado) */
++.skip-link {
++  position: absolute;
++  left: 12px;
++  top: -60px;
++  z-index: 20;
++  background: var(--branco-solido);
++  color: var(--azul);
++  font-weight: 700;
++  padding: 10px 14px;
++  border-radius: var(--radius-sm);
++  text-decoration: none;
++}
++
++.skip-link:focus {
++  top: 12px;
++  outline: 3px solid #f59e0b;
++}
++
++/* Notas informativas (cadastro e modal) */
++.auth-note,
++.modal-note {
++  display: flex;
++  gap: 8px;
++  align-items: flex-start;
++  font-size: 0.8rem;
++  line-height: 1.45;
++  color: var(--azul);
++  background: var(--cinza-claro);
++  border-radius: var(--radius-sm);
++  padding: 10px 12px;
++  margin: -10px 0 18px;
++}
++
++.modal-note {
++  margin: 0 0 16px;
++}
++
++.auth-note i,
++.modal-note i {
++  font-size: 1.05rem;
++  margin-top: 1px;
++}
++
+ .register-hint {
+   text-align: center;
+   margin-top: 18px;
+@@ -479,6 +590,11 @@ body {
+ }
+ 
+ .modal-close {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  min-width: 36px;
++  min-height: 36px;
+   position: absolute;
+   top: 16px;
+   right: 16px;
+@@ -488,7 +604,7 @@ body {
+   height: 30px;
+   border-radius: 50%;
+   cursor: pointer;
+-  font-size: 0.85rem;
++  font-size: 1.1rem;
+   color: var(--azul);
+ }
+ 
+@@ -536,3 +652,10 @@ body {
+     gap: 10px;
+   }
+ }
++
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after {
++    animation: none !important;
++    transition: none !important;
++  }
++}
+-- 
+2.43.0
+

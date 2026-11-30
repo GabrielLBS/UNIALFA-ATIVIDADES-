@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro | UtiliStore</title>
+
+  <!-- Ícones -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <!-- Fonte Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-register">
+
+  <a class="skip-link" href="#registerForm">Pular para o formulário de cadastro</a>
+
+  <!-- ===== Fundo decorativo ===== -->
+  <div class="bg-shape shape-1" aria-hidden="true"></div>
+  <div class="bg-shape shape-2" aria-hidden="true"></div>
+
+  <main class="auth-wrapper">
+    <!-- ===== Lado ilustrativo ===== -->
+    <section class="auth-side" aria-label="Sobre a UtiliStore">
+      <div class="brand">
+        <img src="./img/logo-utilistore.png" alt="UtiliStore" class="logo">
+      </div>
+      <h1>Crie sua conta</h1>
+      <p>
+        Leva menos de um minuto. Só pedimos o necessário para entregar e falar com você.
+      </p>
+      <ul class="lista-decorativa">
+        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Cadastro rápido e gratuito</li>
+        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Depois, entre com e-mail ou telefone</li>
+        <li><i class="bx bx-badge-check" aria-hidden="true"></i> Senha protegida com criptografia</li>
+      </ul>
+    </section>
+
+    <!-- ===== Card do formulário de cadastro ===== -->
+    <section class="auth-card" aria-labelledby="registerTitle">
+      <div class="auth-card-inner">
+        <h2 class="auth-title" id="registerTitle">Criar conta</h2>
+        <p class="auth-subtitle">Todos os campos são obrigatórios.</p>
+        <p class="auth-note"><i class="bx bx-info-circle" aria-hidden="true"></i> Cadastro exclusivo para clientes. O CPF é obrigatório e não pode se repetir entre contas.</p>
+
+        <div id="alertBox" class="alert" tabindex="-1" hidden></div>
+
+        <form id="registerForm" novalidate>
+          <div class="field-group">
+            <label for="fullName" class="field-label">Nome completo</label>
+            <div class="input-with-icon">
+              <i class="bx bxs-user" aria-hidden="true"></i>
+              <input id="fullName" type="text" name="nome" placeholder="Como está no seu documento" autocomplete="name" maxlength="150" aria-describedby="fullNameError" />
+            </div>
+            <span class="field-error" id="fullNameError"></span>
+          </div>
+          <div class="field-group">
+            <label for="regCpf" class="field-label">CPF</label>
+            <div class="input-with-icon">
+              <i class="bx bx-id-card" aria-hidden="true"></i>
+              <input id="regCpf" type="text" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" aria-describedby="regCpfHelp regCpfError" />
+            </div>
+            <span class="field-help" id="regCpfHelp">Só números ou no formato 000.000.000-00.</span>
+            <span class="field-error" id="regCpfError"></span>
+          </div>
+          <div class="field-group">
+            <label for="regEmail" class="field-label">E-mail</label>
+            <div class="input-with-icon">
+              <i class="bx bx-envelope" aria-hidden="true"></i>
+              <input id="regEmail" type="email" name="email" placeholder="nome@exemplo.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" aria-describedby="regEmailHelp regEmailError" />
+            </div>
+            <span class="field-help" id="regEmailHelp">Usaremos para confirmações de pedido.</span>
+            <span class="field-error" id="regEmailError"></span>
+          </div>
+          <div class="field-group">
+            <label for="regPhone" class="field-label">Telefone (celular com DDD)</label>
+            <div class="input-with-icon">
+              <i class="bx bx-phone" aria-hidden="true"></i>
+              <input id="regPhone" type="tel" name="telefone" placeholder="(62) 99999-9999" inputmode="tel" autocomplete="tel" aria-describedby="regPhoneHelp regPhoneError" />
+            </div>
+            <span class="field-help" id="regPhoneHelp">Também serve para entrar na sua conta.</span>
+            <span class="field-error" id="regPhoneError"></span>
+          </div>
+          <div class="field-group">
+            <label for="regPassword" class="field-label">Senha</label>
+            <div class="input-with-icon">
+              <i class="bx bxs-lock-alt" aria-hidden="true"></i>
+              <input id="regPassword" type="password" name="senha" placeholder="Crie uma senha" autocomplete="new-password" aria-describedby="regPasswordHelp regPasswordError" />
+              <button type="button" class="toggle-password" data-target="regPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="bx bx-show" aria-hidden="true"></i></button>
+            </div>
+            <span class="field-help" id="regPasswordHelp">Mínimo de 8 caracteres, com letras e números.</span>
+            <span class="field-error" id="regPasswordError"></span>
+          </div>
+          <div class="field-group">
+            <label for="confirmPassword" class="field-label">Confirmar senha</label>
+            <div class="input-with-icon">
+              <i class="bx bxs-lock-alt" aria-hidden="true"></i>
+              <input id="confirmPassword" type="password" name="confirmarSenha" placeholder="Repita a senha" autocomplete="new-password" aria-describedby="confirmPasswordError" />
+              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="bx bx-show" aria-hidden="true"></i></button>
+            </div>
+            <span class="field-error" id="confirmPasswordError"></span>
+          </div>
+
+          <button type="submit" class="btn-primary">Criar conta</button>
+
+          <p class="register-hint">
+            Já tem uma conta?
+            <a class="link-btn strong" href="index.html" id="backToLogin">Entrar</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>

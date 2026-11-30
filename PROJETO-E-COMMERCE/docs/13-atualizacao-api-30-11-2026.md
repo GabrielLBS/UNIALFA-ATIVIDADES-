@@ -60,4 +60,4 @@ Lidos no código do front-end e, no caso do cadastro, confirmados abrindo a pág
 8. **"Esqueci minha senha" expõe o e-mail.** A mensagem simulada confirma o e-mail digitado; o texto deve ser neutro.
 9. **HTML malformado.** Uma tag `</u>` sem abertura no login.
 
-A aplicação do projeto nessas duas telas está descrita na pasta `implementacao/`.
+A aplicação do projeto nessas duas telas está em [`implementacao/`](../implementacao/README.md): os 9 problemas foram corrigidos no front-end.
