@@ -1,36 +1,48 @@
-# Apresentações de 1 minuto — roteiro de fala
+# Apresentações de UI e UX (1 min 25 s cada) — roteiro de fala
 
 30/11/2026 · Gabriel Luis Barbosa Souza
 
 - UI: https://claude.ai/artifact/697wrgAWojiPo1PLo4qx8C
 - UX: https://claude.ai/artifact/3Hhc7MjwR2qQymf4hr9jPa
 
-Cada apresentação tem 4 slides, cerca de 15 segundos cada. O texto abaixo está também nas notas do apresentador.
+Cada apresentação tem 6 slides, cerca de 15 segundos cada. O tempo de cada fala está entre parênteses; o mesmo texto está nas notas do apresentador.
 
-## UI — A interface em 1 minuto
+## UI — Interface do UtiliStore
 
-**Slide 1 · A interface em 1 minuto**  
-(0–10 s) Esta é a interface do UtiliStore, uma loja on-line de utilidades para a casa. Em um minuto, vou mostrar três coisas: as cores, o Design System e as telas.
+**Slide 1 · Interface do UtiliStore**  
+(0–8 s) Boa tarde. Vou apresentar a interface do UtiliStore, uma loja on-line de utilidades para a casa: a identidade visual, o Design System e o protótipo.
 
-**Slide 2 · Duas cores, cada uma com uma função**  
-(10–25 s) A identidade parte do que já existia no código: o azul-marinho, que passa confiança e domina a interface. Somamos um laranja de destaque, usado só nas ações de compra. Assim, o olho encontra o botão de comprar sem procurar.
+**Slide 2 · Partimos de um módulo de login e chegamos a uma loja completa**  
+(8–22 s) O projeto tinha só o módulo de clientes, mas já tinha uma identidade: o azul-marinho, a fonte Inter e os cantos arredondados. Mantivemos essa base e desenhamos o que faltava: loja, carrinho, checkout e painel, com uma meta clara de consistência, acessibilidade e responsividade.
 
-**Slide 3 · Um só conjunto de regras para todas as telas**  
-(25–42 s) Tudo isso virou um Design System: uma fonte, a Inter, com uma escala fixa de tamanhos; componentes como botão, campo e card de produto, cada um com oito estados documentados; e cores com contraste medido pela norma de acessibilidade.
+**Slide 3 · O azul transmite confiança; o laranja aponta para a compra**  
+(22–37 s) A paleta tem uma função para cada cor. Os tons de azul dão confiança e organizam a tela, inclusive o anel de foco para quem navega pelo teclado. O laranja é reservado às ações de compra, para que o cliente encontre o botão sem procurar. Todas as combinações têm contraste medido.
 
-**Slide 4 · A mesma loja em três tamanhos de tela**  
-(42–60 s) Com essas regras, desenhamos 19 telas da loja e do painel administrativo, e as principais também para tablet e celular. Não é só encolher: no celular, o menu vira abas e as tabelas viram cartões. Essa é a interface do UtiliStore.
+**Slide 4 · Uma escala de texto e componentes com todos os estados**  
+(37–52 s) Tudo virou um Design System. Uma única fonte, a Inter, com uma escala fixa de tamanhos. E componentes reutilizáveis, do botão ao card de produto, cada um com oito estados documentados: normal, hover, foco, ativo, desativado, carregando, erro e sucesso.
 
-## UX — A experiência em 1 minuto
+**Slide 5 · 19 telas: a loja do cliente e o painel do administrador**  
+(52–68 s) Com essas regras, desenhamos 19 telas navegáveis: a vitrine, o produto, o carrinho, o checkout e a conta do cliente, além do painel com dashboard, produtos, pedidos e clientes. Aqui, a página inicial e a de produto, onde o preço e o botão de compra são o primeiro ponto de atenção.
 
-**Slide 1 · A experiência em 1 minuto**  
-(0–10 s) O UX do UtiliStore começou pela análise do código real do projeto, para não prometer nada que o sistema não faz. Em um minuto: para quem desenhamos, o que decidimos e como avaliamos.
+**Slide 6 · Cada tela pensada para computador, tablet e celular**  
+(68–85 s) Por fim, a responsividade. Não é só encolher a tela: no celular, o menu da conta vira abas, as tabelas viram cartões e os campos têm 16 pixels para o teclado não dar zoom. O resultado é uma interface única, consistente e acessível em qualquer aparelho. Obrigado.
 
-**Slide 2 · Três pessoas guiaram cada decisão**  
-(10–25 s) Desenhamos para três personas: a Mariana, que compra pelo celular com pressa; o José, de 63 anos, que usa tablet com fonte grande e tem medo de errar; e o Rafael, que administra a loja no computador.
+## UX — Experiência do UtiliStore
 
-**Slide 3 · Comprar sem retrabalho e sem surpresa**  
-(25–42 s) Para essas pessoas, decidimos três coisas. O checkout tem quatro etapas e reaproveita os dados da conta. Os erros explicam o que fazer, no próprio campo. E nada é fingido: o que o sistema ainda não tem aparece como demonstração.
+**Slide 1 · Experiência do UtiliStore**  
+(0–8 s) Boa tarde. Vou apresentar a experiência do UtiliStore: como pesquisamos, que jornada desenhamos, o que decidimos e como avaliamos.
 
-**Slide 4 · Verificado antes de entregar**  
-(42–60 s) Por fim, avaliamos. Acessibilidade pela WCAG 2.2: 36 critérios atendidos e 7 falhas corrigidas. Usabilidade pelas heurísticas de Nielsen: 18 problemas, classificados por gravidade. E, ao aplicar o projeto nas telas reais, encontramos e corrigimos um bug que impedia o cadastro. O próximo passo é o teste com usuários reais.
+**Slide 2 · Começamos pelo código real, não por suposições**  
+(8–22 s) Antes de desenhar, analisamos o código. Só existia o módulo de clientes; loja, carrinho e pedidos não existiam. Também achamos falhas, como o login só por e-mail e um cadastro que travava. Daí veio o princípio do projeto: cada tela diz se é real ou demonstração.
+
+**Slide 3 · Três pessoas, três necessidades, três respostas de design**  
+(22–37 s) Desenhamos para três personas. A Mariana compra pelo celular, com pressa: ela ganhou um botão de compra em destaque e um checkout curto. O José, de 63 anos, usa fonte ampliada: textos maiores, contraste alto e erros claros. E o Rafael, o administrador, ganhou um painel feito para produtividade.
+
+**Slide 4 · Uma jornada de compra em cinco passos, sem retrabalho**  
+(37–52 s) A jornada de compra tem cinco passos, do início à confirmação. O checkout, em destaque, tem quatro etapas e reaproveita os dados da conta, para ninguém digitar duas vezes. Ao todo, documentamos dez fluxos, com as validações e as mensagens de erro de cada um.
+
+**Slide 5 · Erros que ensinam e telas que dizem a verdade**  
+(52–67 s) Nas decisões, o foco foi o erro. A regra aparece antes, e a mensagem fica no próprio campo, dizendo o que fazer. O cadastro foi alinhado à nova API, com CPF validado. E tudo funciona pelo teclado, com foco visível e avisos para leitores de tela.
+
+**Slide 6 · Verificado antes de entregar**  
+(67–85 s) Por fim, avaliamos. Na acessibilidade, 36 critérios da WCAG atendidos e 7 falhas corrigidas. Na usabilidade, 18 problemas encontrados pelas heurísticas de Nielsen. E, ao aplicar o projeto nas telas reais, corrigimos um bug que impedia o cadastro. O próximo passo é testar com usuários reais. Obrigado.
