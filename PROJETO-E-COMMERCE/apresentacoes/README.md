@@ -22,7 +22,7 @@ Cada apresentação tem 6 slides, cerca de 15 segundos cada. O tempo de cada fal
 (37–52 s) Tudo virou um Design System. Uma única fonte, a Inter, com uma escala fixa de tamanhos. E componentes reutilizáveis, do botão ao card de produto, cada um com oito estados documentados: normal, hover, foco, ativo, desativado, carregando, erro e sucesso.
 
 **Slide 5 · 19 telas: a loja do cliente e o painel do administrador**  
-(52–68 s) Com essas regras, desenhamos 19 telas navegáveis: a vitrine, o produto, o carrinho, o checkout e a conta do cliente, além do painel com dashboard, produtos, pedidos e clientes. Aqui, a página inicial e a de produto, onde o preço e o botão de compra são o primeiro ponto de atenção.
+(52–68 s) Com essas regras, desenhamos 19 telas. São 12 telas da loja, da vitrine ao checkout e à conta do cliente. E 7 telas do painel administrativo: o dashboard mostra primeiro o que precisa de ação hoje, depois os indicadores, as vendas e os pedidos por status. Como a API ainda não tem essas funções, os dados do painel aparecem como demonstração.
 
 **Slide 6 · Cada tela pensada para computador, tablet e celular**  
 (68–85 s) Por fim, a responsividade. Não é só encolher a tela: no celular, o menu da conta vira abas, as tabelas viram cartões e os campos têm 16 pixels para o teclado não dar zoom. O resultado é uma interface única, consistente e acessível em qualquer aparelho. Obrigado.
