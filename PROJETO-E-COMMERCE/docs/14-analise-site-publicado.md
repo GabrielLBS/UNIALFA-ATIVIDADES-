@@ -51,3 +51,41 @@ Os problemas estão em ordem de prioridade para a apresentação.
 ## Próximo passo sugerido
 
 Adaptar as mudanças da pasta `implementacao/` para a branch `deploy-render`, mantendo o endereço da API de produção. Depois disso, publicar de novo, para que o site mostre o que o projeto de UX propõe.
+
+## Área do cliente: análise com login (01/12/2026, 16h)
+
+O usuário fez login no navegador, e analisei as 8 abas no computador e no celular. Não salvei o perfil, não troquei a senha nem excluí a conta. Testei "Adicionar ao carrinho" e "Favoritar" e depois apaguei o que esses testes gravaram no navegador.
+
+### Aba por aba
+
+| Aba | O que aparece | Origem dos dados | Avaliação |
+|---|---|---|---|
+| Dashboard | Saudação com o nome, 4 indicadores (pedidos, em andamento, favoritos, total gasto), banner de ofertas, tabela de pedidos com filtro por status e "Recomendados para você" | Nome: API. O resto: dados fixos no `dashboard.js` | Funciona, mas os pedidos e produtos não dizem que são exemplo e são eletrônicos |
+| Meus pedidos | Abre o próprio Dashboard e rola até a tabela | Exemplo | Não é uma página própria: o item do menu fica marcado, mas o conteúdo é o do Dashboard |
+| Carrinho | "Esta área ainda está em construção" | — | O ícone do carrinho no topo conta itens (o badge vai a 1), mas leva a uma página vazia |
+| Favoritos | "Em construção" | — | O coração nos produtos soma no indicador "Favoritos", mas a página não lista nada |
+| Produtos | Abre o Dashboard e rola até "Recomendados" | Exemplo | Igual a "Meus pedidos": não tem página própria |
+| Endereços | "Em construção" | — | A API não tem mais rotas de endereço. O item deveria sair do menu ou ser rotulado como demonstração |
+| Perfil | Foto (só no navegador), nome, e-mail, telefone, CPF (só leitura), "Sobre você" (máx. 200), tipo de conta Cliente/Vendedor | API (`/auth/me`, `PUT /clientes/me`) | Real. Telefone e CPF aparecem sem máscara, a biografia não tem contador e "Vendedor" aparece desabilitado sem explicação |
+| Configurações | Alterar senha (atual + nova) e excluir conta (senha) | API (`/clientes/me/senha`, `DELETE /clientes/me`) | Real. Não mostra a regra da nova senha, não tem "confirmar nova senha" nem botão de mostrar senha, e a exclusão usa a caixa padrão do navegador |
+
+### Outros comportamentos testados
+
+- **Filtros de pedido:** funcionam ("Enviado" mostra só o #1042). O filtro escolhido não volta para "Todos" ao trocar de aba.
+- **Detalhes do pedido:** abre um modal com pagamento e entrega, que fecha com Esc. O foco não vai para o modal e ele não tem `role="dialog"`.
+- **Busca:** filtra os produtos de exemplo. "mouse" encontra 1 produto; "panela" mostra "Nenhum produto encontrado". Não há nenhuma utilidade doméstica no catálogo de exemplo.
+- **Notificações:** 3 mensagens fixas ("Novas ofertas em eletrônicos…"), sem aviso de que são exemplo.
+- **Adicionar ao carrinho:** mostra o aviso "Fone Bluetooth adicionado ao carrinho." e soma no ícone.
+- **Ao abrir a página:** até a API responder, aparece "Olá, Cliente!" com as tabelas vazias. Não há indicador de carregamento.
+
+### No celular (375 px)
+
+- **Rolagem lateral:** a página fica com 465 px de largura. Os ícones de carrinho e de usuário saem da tela, e a tabela de pedidos (620 px) não cabe.
+- **Indicadores:** cada um dos 4 ocupa a largura toda, então a tabela só aparece depois de muita rolagem.
+- **Zoom no iPhone:** a busca tem fonte de 14,4 px, e o aparelho dá zoom ao tocar.
+
+### O que mostrar na apresentação
+
+1. **Real:** login, Perfil (editar e salvar) e Configurações. São as partes ligadas à API.
+2. **Demonstração:** Dashboard, pedidos e produtos. Diga isso em voz alta, porque a tela não avisa.
+3. **Evite:** Carrinho, Favoritos e Endereços, que estão "em construção", e não apresente pelo celular.
