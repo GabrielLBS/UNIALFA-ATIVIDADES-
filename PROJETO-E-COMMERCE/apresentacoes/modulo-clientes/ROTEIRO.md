@@ -2,7 +2,7 @@
 
 01/12/2026 · 5 slides · até 2 minutos
 
-O texto falado tem cerca de 230 palavras. Nesse tamanho, cabe em 2 minutos falando em ritmo tranquilo, com tempo para trocar de slide e apontar as telas. **[Entre colchetes]** está o que fazer enquanto fala.
+O texto falado tem cerca de 235 palavras. Nesse tamanho, cabe em 2 minutos falando em ritmo tranquilo, com tempo para trocar de slide e apontar as telas. **[Entre colchetes]** está o que fazer enquanto fala.
 
 ---
 
@@ -34,19 +34,23 @@ O texto falado tem cerca de 230 palavras. Nesse tamanho, cabe em 2 minutos falan
 
 ## Slide 3 — Proto-personas e jornada · 0:35 a 0:55 (20 s)
 
-> Usamos duas proto-personas, criadas a partir da análise, sem entrevistas.
+> Usamos três proto-personas, sem entrevistas.
 
 **[Aponte para a Mariana]**
 
-> A Mariana tem pressa e quer ver os pedidos.
+> A Mariana tem pressa: no site, os pedidos já aparecem ao entrar.
 
 **[Aponte para o José]**
 
-> O José, de 63 anos, tem medo de errar e precisa de mensagens claras.
+> O José tem medo de errar: o cadastro mostra o erro em cada campo.
+
+**[Aponte para o Rafael]**
+
+> O Rafael administra a loja; o painel dele ainda está só no protótipo.
 
 **[Percorra os passos 1 a 4]**
 
-> A jornada é curta: acessar, entrar, ir ao dashboard e ver perfil ou pedidos.
+> A jornada do cliente é curta: entrar, painel, perfil ou pedidos.
 
 ---
 
