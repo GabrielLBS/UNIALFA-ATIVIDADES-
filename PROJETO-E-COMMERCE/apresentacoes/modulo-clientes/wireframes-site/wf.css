@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;font-family:Arial,Helvetica,sans-serif}
+body{width:1440px;height:900px;background:#f2f2f2;color:#333;overflow:hidden}
+.b{border:2px solid #555;border-radius:10px;background:#fff}
+.g{background:#d9d9d9;border-radius:6px}
+.dk{background:#555;color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.t{font-weight:700;color:#222}
+.l{font-size:15px;color:#555;margin-bottom:6px}
+.in{height:46px;border:2px solid #888;border-radius:8px;background:#f7f7f7;display:flex;align-items:center;padding:0 14px;color:#999;font-size:16px}
+.x{position:relative}
+.note{position:absolute;background:#fff3c4;border:2px dashed #b08900;color:#6b5200;font-size:16px;padding:6px 10px;border-radius:6px}
+.side{position:absolute;left:0;top:0;bottom:0;width:250px;background:#4a4a4a;padding:28px 20px;display:flex;flex-direction:column;gap:14px}
+.side .logo{height:60px;background:#777;border-radius:8px;margin-bottom:18px}
+.side .it{height:34px;border-radius:6px;background:#5c5c5c;color:#eee;display:flex;align-items:center;padding:0 12px;font-size:16px}
+.side .it.on{background:#888}
+.top{position:absolute;left:250px;right:0;top:0;height:74px;background:#fff;border-bottom:2px solid #bbb;display:flex;align-items:center;gap:16px;padding:0 28px}
+.main{position:absolute;left:250px;right:0;top:74px;bottom:0;padding:28px 36px;display:flex;flex-direction:column;gap:20px}
+.circ{border-radius:50%;background:#888}
