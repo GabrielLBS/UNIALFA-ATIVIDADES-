@@ -2,17 +2,17 @@
 
 01/12/2026 · 5 slides · até 2 minutos
 
-O texto tem cerca de 240 palavras. Nesse tamanho, cabe em 2 minutos falando em ritmo tranquilo, com tempo para trocar de slide e apontar as telas. **[Entre colchetes]** está o que fazer enquanto fala.
+O texto falado tem cerca de 230 palavras. Nesse tamanho, cabe em 2 minutos falando em ritmo tranquilo, com tempo para trocar de slide e apontar as telas. **[Entre colchetes]** está o que fazer enquanto fala.
 
 ---
 
 ## Slide 1 — Capa · 0:00 a 0:10 (10 s)
 
-> Boa noite. Nossa equipe ficou com o módulo de clientes do UtiliStore. O objetivo foi melhorar a experiência do cliente e organizar as funções da conta.
+> Nossa equipe ficou com o módulo de clientes do UtiliStore: melhorar a experiência do cliente e organizar a conta.
 
 **[Aponte para a captura da tela à direita]**
 
-> Esta é a área do cliente como está hoje.
+> Esta é a área do cliente hoje.
 
 ---
 
@@ -20,43 +20,43 @@ O texto tem cerca de 240 palavras. Nesse tamanho, cabe em 2 minutos falando em r
 
 **[Aponte para o protótipo, à esquerda]**
 
-> Antes do site final, criamos este protótipo, que está na nossa documentação.
+> Antes do site final, criamos este protótipo, que está na documentação.
 
 **[Aponte para as quatro telas publicadas]**
 
-> Ao lado estão o login e o cadastro publicados, no computador e no celular.
+> Ao lado, o login e o cadastro publicados.
 
 **[Passe pelos cartões 1 a 4, embaixo]**
 
-> Na análise, encontramos quatro pontos para melhorar: opções que não funcionam, como Vendedor e o botão do Google; login só por e-mail; erro só no topo da tela; e avisos que o leitor de tela não lê. O protótipo resolve cada um deles.
+> Encontramos quatro pontos: opções que não funcionam, login só por e-mail, erro só no topo e avisos que o leitor de tela não lê. O protótipo resolve cada um.
 
 ---
 
 ## Slide 3 — Proto-personas e jornada · 0:35 a 0:55 (20 s)
 
-> Para decidir, usamos duas proto-personas. São personagens criados a partir da análise, sem entrevistas.
+> Usamos duas proto-personas, criadas a partir da análise, sem entrevistas.
 
 **[Aponte para a Mariana]**
 
-> A Mariana compra pelo celular e tem pressa: quer entrar e ver os pedidos.
+> A Mariana tem pressa e quer ver os pedidos.
 
 **[Aponte para o José]**
 
-> O José tem 63 anos, usa a fonte ampliada e tem medo de errar. Ele precisa de mensagens claras.
+> O José, de 63 anos, tem medo de errar e precisa de mensagens claras.
 
 **[Percorra os passos 1 a 4]**
 
-> A jornada é curta: acessar, entrar, ir ao dashboard e ver o perfil ou os pedidos.
+> A jornada é curta: acessar, entrar, ir ao dashboard e ver perfil ou pedidos.
 
 ---
 
 ## Slide 4 — Wireframes · 0:55 a 1:25 (30 s)
 
-> Estes são os wireframes das telas do site, a estrutura antes do visual.
+> Estes são os wireframes das telas do site.
 
 **[Aponte para Login e Cadastro]**
 
-> No login e no cadastro, a marca fica à esquerda e o formulário à direita, com um campo por linha e o erro logo abaixo.
+> No login e no cadastro, o formulário fica à direita, um campo por linha, com o erro logo abaixo.
 
 **[Aponte para Dashboard e Perfil]**
 
@@ -64,7 +64,7 @@ O texto tem cerca de 240 palavras. Nesse tamanho, cabe em 2 minutos falando em r
 
 **[Aponte para a faixa de arquitetura, embaixo]**
 
-> Por isso, pedidos, perfil e configurações ficam sempre a um clique. O cliente nunca se perde.
+> Pedidos, perfil e configurações ficam sempre a um clique.
 
 ---
 
@@ -72,7 +72,7 @@ O texto tem cerca de 240 palavras. Nesse tamanho, cabe em 2 minutos falando em r
 
 **[Passe pelas quatro capturas]**
 
-> E é assim que isso aparece no site publicado: o menu lateral reúne a conta, os pedidos têm filtro por status e detalhes, e o cadastro explica o erro em cada campo.
+> No site publicado, o menu lateral reúne a conta, os pedidos têm filtro por status e o cadastro explica o erro em cada campo.
 
 **[Aponte para "Usabilidade aplicada"]**
 
@@ -80,7 +80,7 @@ O texto tem cerca de 240 palavras. Nesse tamanho, cabe em 2 minutos falando em r
 
 **[Aponte para "Ainda a validar"]**
 
-> Ainda falta validar três pontos: no celular, a página fica mais larga que a tela; os avisos não são lidos por leitor de tela; e algumas cores têm contraste baixo. Esses são os nossos próximos passos. Obrigado.
+> Falta validar: no celular a página passa da tela, os avisos não são lidos por leitor de tela e algumas cores têm contraste baixo. Esses são os próximos passos. Obrigado.
 
 ---
 
