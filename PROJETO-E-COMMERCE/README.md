@@ -27,6 +27,7 @@ Repositório analisado: [NelmarBarrosMalko/utilistore — branch `api-login-inte
 | 12 | Documentação das decisões de design | [docs/12-decisoes-de-design.md](docs/12-decisoes-de-design.md) (10 perguntas × 20 telas) | ✅ Concluída |
 | — | Atualização para a API de 30/11/2026 | [docs/13-atualizacao-api-30-11-2026.md](docs/13-atualizacao-api-30-11-2026.md) | ✅ Concluída |
 | — | Login e cadastro reais com o projeto aplicado | [implementacao/README.md](implementacao/README.md) (patch + arquivos prontos) | ✅ Concluída |
+| — | Análise do site publicado (Render) | [docs/14-analise-site-publicado.md](docs/14-analise-site-publicado.md) | ✅ Concluída |
 
 ## Decisões do projeto
 
