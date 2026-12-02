@@ -35,8 +35,11 @@ Cerca de 230 palavras, em média 2 palavras por segundo, o que deixa tempo para 
 
 Arquivo: https://www.figma.com/design/TJc3OA425X7YquTClV4nqb
 
-Telas em baixa fidelidade, em tons de cinza, a partir do site publicado:
-- na linha de cima: 01 Login e 02 Cadastro;
-- na linha de baixo: 03 Dashboard, 04 Detalhes do pedido, 05 Perfil e 06 Configurações.
+As telas estão em baixa fidelidade, em tons de cinza, e foram desenhadas a partir do site publicado. Estão organizadas em quatro linhas:
 
-Campo, botões, item de menu e nota são componentes do arquivo. Por isso, uma mudança no componente vale para todas as telas.
+1. **Desktop · acesso:** 01 Login, 02 Cadastro, 01b Login com erros e 02b Cadastro com erros.
+2. **Desktop · área do cliente:** 03 Dashboard, 04 Detalhes do pedido, 05 Perfil e 06 Configurações.
+3. **Desktop · abas:** 07 Carrinho, 08 Favoritos, 10 Endereços (as três com o aviso "em construção") e 09 Produtos (grade de produtos).
+4. **Celular · 375 px:** M01 Login, M01b Login com erros, M02 Cadastro, M02b Cadastro com erros, M03 Dashboard, M04 Menu aberto e M05 Perfil.
+
+Campo, botões, item de menu e nota são componentes do arquivo. O campo tem as propriedades "Mostrar erro" e "Texto do erro".
