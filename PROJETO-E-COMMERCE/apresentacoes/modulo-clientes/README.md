@@ -31,3 +31,12 @@ Cerca de 230 palavras, em média 2 palavras por segundo, o que deixa tempo para 
 - **Perfil:** "Salvar alterações" foi testado sem mudar os dados. A API respondeu 200 e a tela mostrou "Perfil atualizado com sucesso!".
 - **Configurações:** o código chama a API (`/clientes/me/senha` e `DELETE /clientes/me`). Não foi testado ao vivo porque trocaria a senha ou excluiria a conta. A tela está sem estilo.
 - **Pedidos:** a lista e os detalhes funcionam na tela, mas os dados são fixos e não existe rota de pedidos na API.
+## Wireframes no Figma
+
+Arquivo: https://www.figma.com/design/TJc3OA425X7YquTClV4nqb
+
+Telas em baixa fidelidade, em tons de cinza, a partir do site publicado:
+- na linha de cima: 01 Login e 02 Cadastro;
+- na linha de baixo: 03 Dashboard, 04 Detalhes do pedido, 05 Perfil e 06 Configurações.
+
+Campo, botões, item de menu e nota são componentes do arquivo. Por isso, uma mudança no componente vale para todas as telas.
