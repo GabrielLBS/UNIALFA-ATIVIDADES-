@@ -16,7 +16,7 @@ O texto falado tem cerca de 235 palavras. Nesse tamanho, cabe em 2 minutos falan
 
 ---
 
-## Slide 2 — O protótipo e o que precisava melhorar · 0:10 a 0:35 (25 s)
+## Slide 2 — Do protótipo ao site publicado · 0:10 a 0:35 (25 s)
 
 **[Aponte para o protótipo, à esquerda]**
 
@@ -28,7 +28,7 @@ O texto falado tem cerca de 235 palavras. Nesse tamanho, cabe em 2 minutos falan
 
 **[Passe pelos cartões 1 a 4, embaixo]**
 
-> Encontramos quatro pontos: opções que não funcionam, login só por e-mail, erro só no topo e avisos que o leitor de tela não lê. O protótipo resolve cada um.
+> Hoje, no site, já funcionam: o login pela API, o cadastro com validação em cada campo, a edição do perfil e os pedidos com filtro por status.
 
 ---
 
@@ -46,7 +46,7 @@ O texto falado tem cerca de 235 palavras. Nesse tamanho, cabe em 2 minutos falan
 
 **[Aponte para o Rafael]**
 
-> O Rafael administra a loja; o painel dele ainda está só no protótipo.
+> O Rafael administra a loja: o painel reúne pedidos e produtos em um só lugar.
 
 **[Percorra os passos 1 a 4]**
 
@@ -91,5 +91,5 @@ O texto falado tem cerca de 235 palavras. Nesse tamanho, cabe em 2 minutos falan
 ## Se o professor perguntar
 
 - **As personas vieram de pesquisa?** Não. São proto-personas, criadas a partir da análise do sistema. Não houve entrevistas.
-- **O que já funciona de verdade?** Login, cadastro e perfil estão ligados à API. Testamos o salvamento do perfil, e a API confirmou. Os pedidos e os números do dashboard ainda são dados de exemplo.
+- **O que já funciona de verdade?** Login, cadastro e perfil estão ligados à API. Testamos o salvamento do perfil, e a API confirmou. Os pedidos funcionam na tela (filtro e detalhes), mas os dados ainda são de exemplo.
 - **Os wireframes vieram antes do site?** Os wireframes deste slide mostram a estrutura das telas do site publicado. O planejamento anterior ao site está no protótipo da documentação, que aparece no slide 2.
